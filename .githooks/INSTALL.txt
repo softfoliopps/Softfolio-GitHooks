@@ -1,0 +1,4 @@
+Hooks - Pfad im Repository hinterlegen.
+In Git Bash oder Powershell:
+
+git config core.hooksPath .githooks
