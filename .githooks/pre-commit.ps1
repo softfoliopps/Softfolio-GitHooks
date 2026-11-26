@@ -57,8 +57,8 @@ function Get-AnpassungFromEntry($entry) {
 # ─── Gestagete Änderungen ermitteln ───────────────────────────────────────────
 # Getrennte Listen für hinzugefügte/geänderte und gelöschte .metadata-Dateien,
 # um die jeweilige Synchronisierungslogik separat anzuwenden.
-$upserts  = & git diff --cached --name-only --diff-filter=ACMR -- '*.metadata'
-$deletes  = & git diff --cached --name-only --diff-filter=D    -- '*.metadata'
+$upserts  = & git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR -- '*.metadata'
+$deletes  = & git -c core.quotePath=false diff --cached --name-only --diff-filter=D    -- '*.metadata'
 
 # ─── Gelöschte Einträge ───────────────────────────────────────────────────────
 # Wird eine .metadata-Datei aus dem Repo entfernt, wird der zugehörige
